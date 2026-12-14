@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КаркасСтрой — строительство каркасных домов под ключ</title>
+<meta name="description" content="Строительство каркасных домов под ключ за 60 дней. Гарантия 10 лет, фиксированная цена, свой проектный отдел.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fafaf7;
+    --dark:#1f2a24;
+    --accent:#c08552;
+    --accent-dark:#8f5a34;
+    --muted:#6b7268;
+    --line:#e6e2d8;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:8px;font-weight:600;cursor:pointer;border:none;transition:.2s;font-size:15px}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+  .btn-outline:hover{background:#fff;color:var(--dark)}
+  .section{padding:90px 0}
+  .section-title{font-size:40px;font-weight:800;margin-bottom:14px;letter-spacing:-.5px}
+  .section-sub{color:var(--muted);font-size:17px;margin-bottom:50px;max-width:700px}
+
+  /* HEADER */
+  header{position:sticky;top:0;background:rgba(250,250,247,.95);backdrop-filter:blur(10px);z-index:100;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px}
+  .logo-mark{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{font-weight:500;font-size:15px;transition:.2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-phone{font-weight:700;font-size:17px}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+  .burger span{width:26px;height:2px;background:var(--dark)}
+
+  /* HERO */
+  .hero{position:relative;min-height:620px;display:flex;align-items:center;color:#fff;overflow:hidden;background:linear-gradient(135deg,#2c3e34 0%,#1f2a24 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80');background-size:cover;background-position:center;opacity:.35}
+  .hero-content{position:relative;z-index:2;max-width:720px;padding:60px 0}
+  .hero h1{font-size:56px;font-weight:800;line-height:1.1;margin-bottom:22px;letter-spacing:-1px}
+  .hero p{font-size:19px;margin-bottom:36px;opacity:.92}
+  .hero-badges{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 16px;border-radius:30px;font-size:14px;font-weight:500}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* ADVANTAGES */
+  .adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .adv-card{background:var(--card);padding:32px 26px;border-radius:14px;border:1px solid var(--line);transition:.3s}
+  .adv-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.06)}
+  .adv-icon{width:54px;height:54px;background:#f3ead9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+  .adv-card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+  .adv-card p{color:var(--muted);font-size:15px}
+
+  /* PROJECTS */
+  .projects{background:#f2ede2}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .proj-card{background:var(--card);border-radius:14px;overflow:hidden;transition:.3s;cursor:pointer}
+  .proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .proj-img{height:240px;background-size:cover;background-position:center}
+  .proj-body{padding:24px}
+  .proj-body h3{font-size:20px;margin-bottom:8px}
+  .proj-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .proj-price{font-weight:800;color:var(--accent);font-size:18px}
+  .proj-spec{color:var(--muted);font-size:14px}
+
+  /* STEPS */
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .step{position:relative;padding:28px 22px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+  .step-num{font-size:42px;font-weight:800;color:var(--accent);opacity:.4;line-height:1;margin-bottom:10px}
+  .step h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* PRICING */
+  .pricing{background:#f2ede2}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .price-card{background:var(--card);border-radius:14px;padding:36px 28px;border:2px solid transparent;transition:.3s;position:relative}
+  .price-card.featured{border-color:var(--accent);transform:scale(1.03)}
+  .price-card.featured::before{content:"Хит продаж";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600}
+  .price-card h3{font-size:22px;margin-bottom:6px}
+  .price-card .price{font-size:36px;font-weight:800;margin:16px 0}
+  .price-card .price small{font-size:14px;color:var(--muted);font-weight:500}
+  .price-card ul{list-style:none;margin:22px 0}
+  .price-card li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;align-items:center;gap:10px}
+  .price-card li::before{content:"✓";color:var(--accent);font-weight:700}
+  .price-card .btn{width:100%;text-align:center}
+
+  /* FAQ */
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .faq-q{padding:20px 24px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+  .faq-q::after{content:"+";font-size:24px;color:var(--accent);transition:.3s}
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:.3s;color:var(--muted);padding:0 24px}
+  .faq-item.open .faq-a{max-height:300px;padding:0 24px 22px}
+
+  /* CTA FORM */
+  .cta-form{background:linear-gradient(135deg,#2c3e34,#1f2a24);color:#fff;border-radius:18px;padding:60px 40px;text-align:center}
+  .cta-form h2{font-size:36px;margin-bottom:14px}
+  .cta-form p{opacity:.9;margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+  .form-row{display:flex;gap:12px;max-width:600px;margin:0 auto;flex-wrap:wrap}
+  .form-row input{flex:1;min-width:180px;padding:16px 18px;border-radius:8px;border:none;font-size:15px;font-family:inherit}
+  .form-note{font-size:13px;opacity:.7;margin-top:14px}
+
+  /* FOOTER */
+  footer{background:var(--dark);color:#cfd2cb;padding:60px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer h4{color:#fff;font-size:16px;margin-bottom:18px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:10px;font-size:14px}
+  footer a:hover{color:var(--accent)}
+  .foot-bottom{border-top:1px solid #3a463e;padding-top:24px;text-align:center;font-size:13px;opacity:.7}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .nav-links,.nav-phone{display:none}
+    .burger{display:flex}
+    .nav-links.open{display:flex;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:18px;border-bottom:1px solid var(--line)}
+    .hero h1{font-size:36px}
+    .hero p{font-size:16px}
+    .section{padding:60px 0}
+    .section-title{font-size:28px}
+    .adv-grid,.steps-grid,.proj-grid,.price-grid,.foot-grid{grid-template-columns:1fr}
+    .price-card.featured{transform:none}
+    .cta-form{padding:40px 24px}
+    .cta-form h2{font-size:26px}
+  }
+  @media(max-width:1100px) and (min-width:901px){
+    .adv-grid,.steps-grid{grid-template-columns:repeat(2,1fr)}
+    .proj-grid,.price-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">К</span>КаркасСтрой</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#advantages">Преимущества</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#steps">Этапы</a></li>
+      <li><a href="#pricing">Цены</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+    <a href="tel:+74951234567" class="nav-phone">+7 (495) 123-45-67</a>
+    <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-badges">
+      <span class="badge">⏱ Срок — от 60 дней</span>
+      <span class="badge">🛡 Гарантия 10 лет</span>
+      <span class="badge">📐 Свой проектный отдел</span>
+    </div>
+    <h1>Строим тёплые каркасные дома под ключ</h1>
+    <p>Надёжные дома по канадской и скандинавской технологии. Фиксированная цена в договоре, поэтапная оплата, заезжайте через 2 месяца после старта.</p>
+    <div class="hero-cta">
+      <a href="#form" class="btn btn-primary">Рассчитать стоимость</a>
+      <a href="#projects" class="btn btn-outline">Смотреть проекты</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="advantages">
+  <div class="container">
+    <h2 class="section-title">Почему выбирают каркасные дома</h2>
+    <p class="section-sub">Современная технология, проверенная десятилетиями в странах с холодным климатом.</p>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-icon">⚡</div>
+        <h3>Быстрый монтаж</h3>
+        <p>Коробка дома за 2–3 недели. Полная готовность к заселению за 2 месяца.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">🌡</div>
+        <h3>Тепло и экономия</h3>
+        <p>Стены 200 мм утеплителя — расходы на отопление в 2 раза ниже, чем у кирпича.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">💰</div>
+        <h3>Доступная цена</h3>
+        <p>Стоимость в 1.5–2 раза ниже каменного дома той же площади без потери качества.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-icon">🌲</div>
+        <h3>Экологичность</h3>
+        <p>Натуральная древесина камерной сушки, сертифицированные утеплители и мембраны.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section projects" id="projects">
+  <div class="container">
+    <h2 class="section-title">Готовые проекты</h2>
+    <p class="section-sub">Более 80 проектов в каталоге. Любой можно адаптировать под ваш участок и бюджет.</p>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=800&q=80')"></div>
+        <div class="proj-body">
+          <h3>Проект «Скандинавия»</h3>
+          <p class="proj-spec">120 м² • 2 этажа • 4 комнаты</p>
+          <div class="proj-meta">
+            <span class="proj-price">от 3 450 000 ₽</span>
+            <a href="#form" class="btn btn-primary" style="padding:8px 16px;font-size:14px">Заказать</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce6a773?w=800&q=80')"></div>
+        <div class="proj-body">
+          <h3>Проект «Уютный»</h3>
+          <p class="proj-spec">85 м² • 1 этаж • 3 комнаты</p>
+          <div class="proj-meta">
+            <span class="proj-price">от 2 190 000 ₽</span>
+            <a href="#form" class="btn btn-primary" style="padding:8px 16px;font-size:14px">Заказать</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1523217582562-09bc0def508a?w=800&q=80')"></div>
+        <div class="proj-body">
+          <h3>Проект «Премиум»</h3>
+          <p class="proj-spec">180 м² • 2 этажа • 5 комнат</p>
+          <div class="proj-meta">
+            <span class="proj-price">от 5 790 000 ₽</span>
+            <a href="#form" class="btn btn-primary" style="padding:8px 16px;font-size:14px">Заказать</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="steps">
+  <div class="container">
+    <h2 class="section-title">Как мы работаем</h2>
+    <p class="section-sub">Прозрачный процесс от первого звонка до вручения ключей.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Заявка и консультация</h3>
+        <p>Обсуждаем ваши пожелания, бюджет, участок. Выезд инженера бесплатно.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Проект и смета</h3>
+        <p>Готовим проект, 3D-визуализацию и точную смету. Фиксируем цену в договоре.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Строительство</h3>
+        <p>Собственная бригада. Еженедельные фотоотчёты в личном кабинете.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Сдача и гарантия</h3>
+        <p>Передаём ключи, документы. Гарантия на конструктив — 10 лет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <h2 class="section-title">Комплектации и цены</h2>
+    <p class="section-sub">Три уровня отделки — выбирайте под свой бюджет и задачи.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Тёплый контур</h3>
+        <p style="color:var(--muted);font-size:14px">Фундамент, стены, кровля</p>
+        <div class="price">от 22 000 ₽<small> / м²</small></div>
+        <ul>
+          <li>Свайно-винтовой фундамент</li>
+          <li>Каркас из сухой строганной доски</li>
+          <li>Утепление 150 мм</li>
+          <li>Металлочерепица</li>
+          <li>Энергосберегающие окна</li>
+        </ul>
+        <a href="#form" class="btn btn-primary">Рассчитать</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Под чистовую отделку</h3>
+        <p style="color:var(--muted);font-size:14px">Всё из «Тёплого контура» + инженерия</p>
+        <div class="price">от 32 000 ₽<small> / м²</small></div>
+        <ul>
+          <li>Фундамент УШП или лента</li>
+          <li>Утепление 200 мм</li>
+          <li>Электрика и сантехника</li>
+          <li>Вентиляция с рекуперацией</li>
+          <li>Внешняя и внутренняя обшивка</li>
+        </ul>
+        <a href="#form" class="btn btn-primary">Рассчитать</a>
+      </div>
+      <div class="price-card">
+        <h3>Под ключ</h3>
+        <p style="color:var(--muted);font-size:14px">Заезжай и живи</p>
+        <div class="price">от 45 000 ₽<small> / м²</small></div>
+        <ul>
+          <li>Всё из «Под чистовую»</li>
+          <li>Чистовая отделка стен и полов</li>
+          <li>Санузлы «под ключ»</li>
+          <li>Кухня и встроенная мебель</li>
+          <li>Ландшафт и терраса</li>
+        </ul>
+        <a href="#form" class="btn btn-primary">Рассчитать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container" style="max-width:800px">
+    <h2 class="section-title">Частые вопросы</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Сколько простоит каркасный дом?</div>
+      <div class="faq-a"><p>При правильном проектировании и строительстве срок службы — 75–100 лет. Мы используем древесину камерной сушки, паро- и гидроизоляционные мембраны, что исключает намокание утеплителя и гниение каркаса.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли строить зимой?</div>
+      <div class="faq-a"><p>Да, каркасные дома можно строить круглый год. Зимой часто даже выгоднее — нет очередей на материалы, возможны сезонные скидки. Фундамент делаем на винтовых сваях, которые не боятся мороза.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Какая гарантия на дом?</div>
+      <div class="faq-a"><p>Гарантия на конструктив — 10 лет, на инженерные системы — 3 года, на отделку — 2 года. Все обязательства фиксируются в договоре и сопровождаются актами скрытых работ.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как происходит оплата?</div>
+      <div class="faq-a"><p>Поэтапная оплата: 10% — предоплата, далее платежи привязаны к этапам работ (фундамент, каркас, кровля, инженерия, отделка). Никаких 100% предоплат.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли построить по своему проекту?</div>
+      <div class="faq-a"><p>Конечно. Присылайте свой проект или эскиз — наши инженеры сделают расчёт стоимости и адаптируют его под каркасную технологию. Консультация бесплатная.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="form">
+  <div class="container">
+    <div class="cta-form">
+      <h2>Рассчитаем стоимость за 15 минут</h2>
+      <p>Оставьте номер — перезвоним, уточним детали и пришлём подробную смету с 3D-визуализацией вашего будущего дома.</p>
+      <form class="form-row" onsubmit="event.preventDefault();alert('Спасибо! Мы свяжемся с вами в течение 15 минут.');this.reset();">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="+7 (___) ___-__-__" required>
+        <button type="submit" class="btn btn-primary">Получить расчёт</button>
+      </form>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:14px"><span class="logo-mark">К</span>КаркасСтрой</div>
+        <p style="font-size:14px;opacity:.8">Строим каркасные дома с 2012 года. Более 340 сданных объектов в Московской области и соседних регионах.</p>
+      </div>
+      <div>
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#projects">Проекты домов</a></li>
+          <li><a href="#pricing">Комплектации</a></li>
+          <li><a href="#">Фундаменты</a></li>
+          <li><a href="#">Кровельные работы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Наши объекты</a></li>
+          <li><a href="#">Отзывы</a></li>
+          <li><a href="#">Вакансии</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:info@karkasstroy.ru">info@karkasstroy.ru</a></li>
+          <li>г. Москва, ул. Строителей, 12</li>
+          <li>Пн–Вс: 9:00–21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 КаркасСтрой. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+  // Закрытие мобильного меню при клике на ссылку
+  document.querySelectorAll('#navLinks a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
